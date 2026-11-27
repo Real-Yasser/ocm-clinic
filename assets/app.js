@@ -18,8 +18,19 @@
   var burger = document.getElementById('navBurger');
   var links = document.getElementById('navLinks');
   if (burger && links) {
-    burger.addEventListener('click', function () { links.classList.toggle('open'); });
-    links.addEventListener('click', function (e) { if (e.target.tagName === 'A') links.classList.remove('open'); });
+    var overlay = document.getElementById('navOverlay');
+    var closeBtn = document.getElementById('navClose');
+    var setOpen = function (o) {
+      links.classList.toggle('open', o);
+      if (overlay) overlay.classList.toggle('open', o);
+      document.body.classList.toggle('nav-locked', o);
+      burger.setAttribute('aria-expanded', o ? 'true' : 'false');
+    };
+    burger.addEventListener('click', function () { setOpen(!links.classList.contains('open')); });
+    links.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    if (overlay) overlay.addEventListener('click', function () { setOpen(false); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
   // ---- Auto-hide flash messages ----
