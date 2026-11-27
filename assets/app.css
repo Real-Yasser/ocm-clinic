@@ -563,6 +563,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .nav-links a.nav-auth-mobile { border-top: 1px solid var(--border); margin-top: .35rem; padding-top: .7rem; color: var(--primary); }
   .theme-toggle, .bell { width: 34px; height: 34px; }
   img, svg, table { max-width: 100%; }
+  /* dropdown anchored under the menu button, text starts under it */
+  .nav-links { left: auto; right: auto; inset-inline-start: auto; inset-inline-end: .8rem; width: min(270px, calc(100vw - 1.6rem)); border: 1px solid var(--border); border-radius: var(--radius-sm, 12px); top: calc(100% + 4px); padding: .5rem .8rem .7rem; }
+  .nav-links a { text-align: end; }
 }
 @media (max-width: 720px) {
   table.tbl { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
