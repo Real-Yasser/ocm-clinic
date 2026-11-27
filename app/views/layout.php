@@ -15,7 +15,7 @@ $theme = 'light';
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <?php if (lang() === 'ar'): ?><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
 <script>window.OCM_T=<?= json_encode(array_intersect_key(ar_dict(), array_flip(['Loading available times…','No free times on this day. Try another date.','Could not load times. Check your connection and try again.','Are you sure?','Keep it','Yes, continue'])), JSON_UNESCAPED_UNICODE) ?>;</script><?php endif; ?>
-<link rel="stylesheet" href="<?= url('/assets/app.css') ?>?v=9">
+<link rel="stylesheet" href="<?= url('/assets/app.css') ?>?v=11">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230d9488'/><path d='M7 12h3l2-4 3 8 2-4h2' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
 <body>
@@ -27,7 +27,9 @@ $theme = 'light';
       <span>OCM <em>Clinic</em></span>
     </a>
     <button class="nav-burger" id="navBurger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-overlay" id="navOverlay"></div>
     <nav class="nav-links" id="navLinks">
+      <button class="nav-close" id="navClose" type="button" aria-label="Close menu">&times;</button>
       <a href="<?= url('/') ?>">Home</a>
       <a href="<?= url('/doctors') ?>">Find a Doctor</a>
       <a href="<?= url('/topics') ?>">Health Library</a>
