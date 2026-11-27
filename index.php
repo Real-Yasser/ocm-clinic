@@ -19,6 +19,7 @@ $routes = [
     ['GET',  '#^/doctors$#', fn() => doctors_search()],
     ['GET',  '#^/doctors/(\d+)$#', fn($m) => doctor_show((int)$m[1])],
     ['GET',  '#^/api/slots$#', fn() => api_slots()],
+    ['POST', '#^/api/assistant$#', fn() => api_chat()],
     ['BOTH', '#^/contact$#', fn() => contact()],
     ['BOTH', '#^/login$#', fn() => login_page()],
     ['GET',  '#^/logout$#', fn() => logout_page()],

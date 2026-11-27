@@ -21,6 +21,7 @@ require_once __DIR__ . '/schema2.php';
 require_once __DIR__ . '/pdf.php';
 require_once __DIR__ . '/i18n.php';
 require_once __DIR__ . '/seed2.php';
+require_once __DIR__ . '/chatbot.php';
 
 $db = pdo();
 install_schema($db);
