@@ -564,7 +564,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
   .nav-links a.nav-auth-mobile { border-top: 1px solid var(--border); margin-top: .35rem; padding-top: .7rem; color: var(--primary); }
   .theme-toggle, .bell { width: 34px; height: 34px; }
   img, svg, table { max-width: 100%; }
-  /* full-height side drawer from the left (both languages) */
+  /* full-height side drawer: slides in from the burger's side - right in LTR, left in RTL */
   .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
   .nav-links, [dir="rtl"] .nav-links {
     display: flex; position: fixed; top: 0; bottom: 0; left: 0; right: auto;
@@ -573,6 +573,10 @@ html, body { max-width: 100%; overflow-x: hidden; }
     background: var(--surface); border: 0; border-right: 1px solid var(--border); border-radius: 0;
     box-shadow: var(--shadow-lg); transform: translateX(-105%); visibility: hidden;
     transition: transform .25s ease, visibility 0s linear .25s;
+  }
+  [dir="ltr"] .nav-links {
+    left: auto; right: 0; border-right: 0; border-left: 1px solid var(--border);
+    transform: translateX(105%);
   }
   .nav-links.open { transform: translateX(0); visibility: visible; transition: transform .25s ease; }
   .nav-links a { text-align: start; padding: .8rem .9rem; font-size: 1rem; }
