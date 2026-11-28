@@ -16,6 +16,7 @@
     <a class="btn btn-ghost" href="<?= url('/admin/users') ?>">Manage users</a>
     <a class="btn btn-ghost" href="<?= url('/admin/appointments') ?>">Appointments</a>
     <a class="btn btn-ghost" href="<?= url('/admin/enquiries') ?>">Enquiries</a>
+    <a class="btn btn-ghost" href="<?= url('/messages') ?>"><?= cb_t('Messages', 'الرسائل') ?></a>
     <a class="btn btn-ghost" href="<?= url('/admin/topics') ?>">Health topics</a>
     <a class="btn btn-ghost" href="<?= url('/admin/departments') ?>">Departments</a>
   </div>

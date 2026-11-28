@@ -40,6 +40,16 @@ function install_schema2(PDO $db): void {
             UNIQUE (user_id, ukey)
         )");
         $db->exec("CREATE INDEX IF NOT EXISTS idx_notif_user ON notifications(user_id, is_read)");
+        $db->exec("CREATE TABLE IF NOT EXISTS messages (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            sender_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            recipient_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            body TEXT NOT NULL,
+            is_read INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL
+        )");
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_msg_recipient ON messages(recipient_id, is_read)");
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_msg_sender ON messages(sender_id)");
     } else {
         $db->exec("CREATE TABLE IF NOT EXISTS reviews (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -85,6 +95,18 @@ function install_schema2(PDO $db): void {
             UNIQUE KEY uq_notif (user_id, ukey),
             INDEX idx_notif_user (user_id, is_read),
             FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $db->exec("CREATE TABLE IF NOT EXISTS messages (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            sender_id INT NOT NULL,
+            recipient_id INT NOT NULL,
+            body TEXT NOT NULL,
+            is_read TINYINT NOT NULL DEFAULT 0,
+            created_at DATETIME NOT NULL,
+            INDEX idx_msg_recipient (recipient_id, is_read),
+            INDEX idx_msg_sender (sender_id),
+            FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
+            FOREIGN KEY (recipient_id) REFERENCES users(id) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     }
 }

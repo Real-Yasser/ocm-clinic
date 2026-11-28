@@ -13,6 +13,7 @@
   <div class="row-gap" style="margin-bottom:1.4rem">
     <a class="btn btn-primary" href="<?= url('/doctor/availability') ?>">Manage my availability</a>
     <a class="btn btn-ghost" href="<?= url('/doctor/calendar') ?>">Weekly calendar</a>
+    <a class="btn btn-ghost" href="<?= url('/messages') ?>"><?= cb_t('Messages', 'الرسائل') ?></a>
     <a class="btn btn-ghost" href="<?= url('/profile') ?>">My profile</a>
   </div>
 

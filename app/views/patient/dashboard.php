@@ -9,6 +9,7 @@
     <a class="btn btn-ghost" href="<?= url('/appointments') ?>">All my appointments</a>
     <a class="btn btn-ghost" href="<?= url('/records') ?>">My medical file</a>
     <a class="btn btn-ghost" href="<?= url('/my-enquiries') ?>">My enquiries</a>
+    <a class="btn btn-ghost" href="<?= url('/messages') ?>"><?= cb_t('Messages', 'الرسائل') ?></a>
     <a class="btn btn-ghost" href="<?= url('/profile') ?>">My profile</a>
   </div>
 

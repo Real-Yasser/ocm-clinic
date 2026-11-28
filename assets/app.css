@@ -711,3 +711,30 @@ html, body { max-width: 100%; overflow-x: hidden; }
   }
 }
 .chat-panel[hidden] { display: none; }
+
+/* ---- Messaging ---- */
+.bell-badge[hidden]{display:none}
+.nav-msg{position:relative;white-space:nowrap}
+.nav-msg-badge{position:static;display:inline-flex;margin-inline-start:.4rem;vertical-align:middle}
+.nav-msg-badge[hidden]{display:none}
+.msg-new label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.04em}
+.msg-convos{display:grid;gap:.5rem;margin-top:1rem}
+.msg-convo{display:flex;gap:.8rem;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem 1rem;text-decoration:none;color:var(--text)}
+.msg-convo:hover{background:var(--surface-2)}
+.msg-convo.unread{border-color:var(--primary);background:var(--primary-soft)}
+.msg-convo-body{display:flex;flex-direction:column;min-width:0;flex:1}
+.msg-convo-top{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.msg-convo-last{color:var(--muted);font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-unread{position:static;flex:none}
+.msg-box{display:flex;flex-direction:column;overflow:hidden}
+.msg-list{display:flex;flex-direction:column;gap:.5rem;padding:1rem;height:min(60vh,520px);overflow-y:auto;background:var(--surface-2)}
+.msg-empty{margin:auto;text-align:center}
+.msg{max-width:80%;padding:.55rem .8rem;border-radius:14px;display:flex;flex-direction:column;gap:.15rem;word-break:break-word}
+.msg-text{white-space:pre-wrap}
+.msg-time{font-size:.7rem;opacity:.75}
+.msg-mine{align-self:flex-end;background:var(--primary);color:#fff;border-end-end-radius:4px}
+.msg-theirs{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-end-start-radius:4px}
+[data-theme="dark"] .msg-mine{color:#04201c}
+.msg-form{display:flex;gap:.6rem;align-items:flex-end;padding:.7rem;border-top:1px solid var(--border);background:var(--surface)}
+.msg-form textarea{flex:1;min-height:44px;max-height:140px;resize:none;margin:0}
+@media (max-width:640px){.msg{max-width:90%}.msg-list{height:calc(100dvh - 330px);min-height:260px}}

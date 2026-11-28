@@ -41,6 +41,13 @@ $routes = [
     ['GET',  '#^/notifications/(\d+)/go$#', fn($m) => notification_go((int)$m[1])],
     ['POST', '#^/notifications/read-all$#', fn() => notifications_read_all()],
     ['POST', '#^/notifications/clear$#', fn() => notifications_clear()],
+    ['GET',  '#^/messages$#', fn() => messages_page()],
+    ['GET',  '#^/messages/(\d+)$#', fn($m) => messages_thread_page((int)$m[1])],
+    ['POST', '#^/messages/(\d+)$#', fn($m) => messages_send_form((int)$m[1])],
+    ['GET',  '#^/api/messages$#', fn() => api_inbox()],
+    ['GET',  '#^/api/messages/(\d+)$#', fn($m) => api_messages_poll((int)$m[1])],
+    ['POST', '#^/api/messages/(\d+)$#', fn($m) => api_messages_send((int)$m[1])],
+    ['GET',  '#^/api/unread$#', fn() => api_unread()],
     ['GET',  '#^/lang/(ar|en)$#', fn($m) => set_language($m[1])],
 
     ['GET',  '#^/doctor$#', fn() => doctor_dashboard()],

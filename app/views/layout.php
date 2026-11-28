@@ -15,7 +15,7 @@ $theme = 'light';
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <?php if (lang() === 'ar'): ?><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
 <script>window.OCM_T=<?= json_encode(array_intersect_key(ar_dict(), array_flip(['Loading available times…','No free times on this day. Try another date.','Could not load times. Check your connection and try again.','Are you sure?','Keep it','Yes, continue'])), JSON_UNESCAPED_UNICODE) ?>;</script><?php endif; ?>
-<link rel="stylesheet" href="<?= url('/assets/app.css') ?>?v=16">
+<link rel="stylesheet" href="<?= url('/assets/app.css') ?>?v=18">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230d9488'/><path d='M7 12h3l2-4 3 8 2-4h2' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 </head>
 <body>
@@ -33,7 +33,7 @@ $theme = 'light';
       <a href="<?= url('/doctors') ?>">Find a Doctor</a>
       <a href="<?= url('/topics') ?>">Health Library</a>
       <a href="<?= url('/contact') ?>">Contact</a>
-      <?php if ($user): ?>
+      <?php if ($user): $msgUnread = msg_unread_total($user); ?>
         <?php if ($user['role'] === 'admin'): ?>
           <a href="<?= url('/admin') ?>">Admin</a>
         <?php elseif ($user['role'] === 'doctor'): ?>
@@ -47,6 +47,7 @@ $theme = 'light';
         <?php endif; ?>
       <?php endif; ?>
       <?php if ($user): ?>
+        <a class="nav-msg" href="<?= url('/messages') ?>"><?= cb_t('Messages', 'الرسائل') ?><span class="bell-badge nav-msg-badge" id="msgBadge"<?= $msgUnread > 0 ? '' : ' hidden' ?>><?= $msgUnread > 9 ? '9+' : $msgUnread ?></span></a>
         <a class="nav-auth-mobile" href="<?= url('/logout') ?>">Log out</a>
       <?php else: ?>
         <a class="nav-auth-mobile" href="<?= url('/login') ?>">Log in</a>
@@ -62,7 +63,7 @@ $theme = 'light';
       <?php if ($user): $unread = unread_count((int)$user['id']); ?>
         <a class="bell" href="<?= url('/notifications') ?>" title="Notifications" aria-label="Notifications">
           <svg viewBox="0 0 24 24"><path d="M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5L6 17Zm4 2a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <?php if ($unread > 0): ?><span class="bell-badge"><?= $unread > 9 ? '9+' : $unread ?></span><?php endif; ?>
+          <span class="bell-badge" id="bellBadge"<?= $unread > 0 ? '' : ' hidden' ?>><?= $unread > 9 ? '9+' : $unread ?></span>
         </a>
         <a class="user-chip" href="<?= url('/profile') ?>" title="My profile">
           <span class="avatar avatar-sm"><?= h(initials($user['first_name'], $user['last_name'])) ?></span>
@@ -118,5 +119,6 @@ $theme = 'light';
 <?php require __DIR__ . '/partials/chat_widget.php'; ?>
 <script src="<?= url('/assets/app.js') ?>?v=5"></script>
 <script src="<?= url('/assets/assistant.js') ?>?v=1"></script>
+<?php if ($user): ?><script>window.OCM_BASE=<?= json_encode(url('')) ?>;</script><script src="<?= url('/assets/messages.js') ?>?v=1"></script><?php endif; ?>
 </body>
 </html>
