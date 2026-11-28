@@ -718,8 +718,8 @@ html, body { max-width: 100%; overflow-x: hidden; }
 .nav-msg-badge{position:static;display:inline-flex;margin-inline-start:.4rem;vertical-align:middle}
 .nav-msg-badge[hidden]{display:none}
 .msg-new label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.04em}
-.msg-convos{display:grid;gap:.5rem;margin-top:1rem}
-.msg-convo{display:flex;gap:.8rem;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem 1rem;text-decoration:none;color:var(--text)}
+.msg-convos{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:1rem}
+.msg-convo{min-width:0;display:flex;gap:.8rem;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem 1rem;text-decoration:none;color:var(--text)}
 .msg-convo:hover{background:var(--surface-2)}
 .msg-convo.unread{border-color:var(--primary);background:var(--primary-soft)}
 .msg-convo-body{display:flex;flex-direction:column;min-width:0;flex:1}
