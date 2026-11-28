@@ -117,3 +117,25 @@ function doctor_patient_record(int $pid): void {
     $rp->execute([$pid]);
     render('Patient record', view('doctor/patient_record', ['patient' => $patient, 'reports' => $rp->fetchAll(), 'apptId' => $apptId, 'me' => (int)$u['id']]));
 }
+
+// ---------- Patient profile (read-only view for doctors who have an appointment with the patient) ----------
+
+function doctor_patient_profile(int $pid): void {
+    $u = require_role('doctor');
+    $db = pdo();
+    $st = $db->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND patient_id = ? AND status IN ('booked','completed')");
+    $st->execute([$u['id'], $pid]);
+    if ((int)$st->fetchColumn() < 1) { not_found('You can view the profile of patients who have an appointment with you.'); return; }
+    $pst = $db->prepare("SELECT * FROM users WHERE id = ? AND role = 'patient'");
+    $pst->execute([$pid]);
+    $patient = $pst->fetch();
+    if (!$patient) { not_found('Patient not found.'); return; }
+    $ap = $db->prepare("SELECT * FROM appointments WHERE doctor_id = ? AND patient_id = ? AND status IN ('booked','completed') ORDER BY date DESC, start_time DESC");
+    $ap->execute([$u['id'], $pid]);
+    $appts = $ap->fetchAll();
+    $rp = $db->prepare("SELECT r.*, du.first_name AS dfirst, du.last_name AS dlast FROM patient_reports r JOIN users du ON du.id = r.doctor_id WHERE r.patient_id = ? ORDER BY r.id DESC");
+    $rp->execute([$pid]);
+    $hasDone = false;
+    foreach ($appts as $a) if ($a['status'] === 'completed') { $hasDone = true; break; }
+    render('Patient profile', view('doctor/patient_profile', ['patient' => $patient, 'appts' => $appts, 'reports' => $rp->fetchAll(), 'hasDone' => $hasDone]));
+}

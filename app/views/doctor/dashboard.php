@@ -30,6 +30,7 @@
             <div class="s"><?= h($a['reason'] ?? 'Visit') ?> · Ref <?= h($a['ref']) ?> · <?= h($a['pphone'] ?? 'no phone') ?> · <?= h($a['pemail']) ?></div>
           </div>
           <div class="appt-actions">
+            <a class="btn btn-soft btn-sm" href="<?= url('/doctor/patients/' . (int)$a['patient_id']) ?>"><?= cb_t('Patient profile', 'ملف المريض') ?></a>
             <a class="btn btn-ghost btn-sm" href="<?= url('/doctor/visit/' . (int)$a['id']) ?>">Notes</a>
             <form method="post" action="<?= url('/doctor/appointments/' . (int)$a['id'] . '/complete') ?>" data-confirm="<?= h(cb_t('Mark this visit as completed? The patient will be able to rate it.', 'تأكيد إنهاء هذه الزيارة؟ سيتمكن المريض من تقييمها.')) ?>" data-confirm-label="<?= h(cb_t('Yes, completed', 'نعم، انتهت')) ?>"><?= csrf_field() ?><button class="btn btn-primary btn-sm" type="submit"><?= cb_t('Mark as completed', 'تم إنهاء الموعد') ?></button></form>
             <form method="post" action="<?= url('/appointments/' . (int)$a['id'] . '/cancel') ?>" data-confirm="Cancel the visit of <?= h($a['pfirst'] . ' ' . $a['plast']) ?> at <?= h($a['start_time']) ?>?" data-confirm-label="Yes, cancel it"><?= csrf_field() ?><button class="btn btn-danger-soft btn-sm" type="submit">Cancel</button></form>
@@ -55,8 +56,9 @@
               <td><div class="cell-sub"><?= h($a['pphone'] ?? '—') ?><br><?= h($a['pemail']) ?></div></td>
               <td><?= h($a['reason'] ?? '—') ?></td>
               <td><?= h($a['ref']) ?></td>
-              <td>
-                <form method="post" action="<?= url('/appointments/' . (int)$a['id'] . '/cancel') ?>" data-confirm="Cancel the visit of <?= h($a['pfirst'] . ' ' . $a['plast']) ?> on <?= h(fmt_date($a['date'])) ?>?" data-confirm-label="Yes, cancel it"><?= csrf_field() ?><button class="btn btn-danger-soft btn-sm" type="submit">Cancel</button></form>
+              <td style="white-space:nowrap">
+                <a class="btn btn-soft btn-sm" href="<?= url('/doctor/patients/' . (int)$a['patient_id']) ?>"><?= cb_t('Patient profile', 'ملف المريض') ?></a>
+                <form style="display:inline" method="post" action="<?= url('/appointments/' . (int)$a['id'] . '/cancel') ?>" data-confirm="Cancel the visit of <?= h($a['pfirst'] . ' ' . $a['plast']) ?> on <?= h(fmt_date($a['date'])) ?>?" data-confirm-label="Yes, cancel it"><?= csrf_field() ?><button class="btn btn-danger-soft btn-sm" type="submit">Cancel</button></form>
               </td>
             </tr>
           <?php endforeach; ?>
@@ -82,6 +84,7 @@
             </div>
           </div>
           <div class="appt-actions">
+            <a class="btn btn-soft btn-sm" href="<?= url('/doctor/patients/' . (int)$a['patient_id']) ?>"><?= cb_t('Patient profile', 'ملف المريض') ?></a>
             <a class="btn btn-ghost btn-sm" href="<?= url('/doctor/visit/' . (int)$a['id']) ?>"><?= $a['has_visit'] ? 'Notes' : cb_t('Visit notes', 'ملاحظات الزيارة') ?></a>
             <a class="btn btn-soft btn-sm" href="<?= url('/doctor/patients/' . (int)$a['patient_id'] . '/record?appt=' . (int)$a['id']) ?>"><?= cb_t('Add report', 'إضافة تقرير') ?></a>
           </div>

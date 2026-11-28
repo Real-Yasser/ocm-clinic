@@ -55,6 +55,7 @@ $routes = [
     ['BOTH', '#^/doctor/availability$#', fn() => availability_page()],
     ['GET',  '#^/doctor/calendar$#', fn() => doctor_calendar()],
     ['BOTH', '#^/doctor/visit/(\d+)$#', fn($m) => doctor_visit((int)$m[1])],
+    ['GET',  '#^/doctor/patients/(\d+)$#', fn($m) => doctor_patient_profile((int)$m[1])],
     ['BOTH', '#^/doctor/patients/(\d+)/record$#', fn($m) => doctor_patient_record((int)$m[1])],
 
     ['GET',  '#^/admin$#', fn() => admin_dashboard()],
