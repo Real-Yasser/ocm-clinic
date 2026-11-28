@@ -103,10 +103,11 @@ function confirmation_page(string $ref): void {
 
 function patient_appointments(): void {
     $u = require_role('patient');
-    $st = pdo()->prepare("SELECT a.*, du.first_name AS dfirst, du.last_name AS dlast, d.name AS department
+    $st = pdo()->prepare("SELECT a.*, du.first_name AS dfirst, du.last_name AS dlast, d.name AS department, r.rating
         FROM appointments a JOIN users du ON du.id = a.doctor_id
         LEFT JOIN doctor_profiles dp ON dp.user_id = du.id
         LEFT JOIN departments d ON d.id = dp.department_id
+        LEFT JOIN reviews r ON r.appointment_id = a.id
         WHERE a.patient_id = ? ORDER BY a.date DESC, a.start_time DESC");
     $st->execute([$u['id']]);
     render('My Appointments', view('patient/appointments', ['rows' => $st->fetchAll()]));

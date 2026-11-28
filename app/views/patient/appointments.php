@@ -34,6 +34,11 @@
                       <button class="btn btn-danger-soft btn-sm" type="submit">Cancel</button>
                     </form>
                   </div>
+                <?php elseif ($a['status'] === 'completed'): ?>
+                  <div class="tbl-actions">
+                    <?php if ($a['rating']): ?><?= stars_html((float)$a['rating']) ?><?php endif; ?>
+                    <a class="btn btn-soft btn-sm" href="<?= url('/appointments/' . (int)$a['id'] . '/review') ?>"><?= $a['rating'] ? cb_t('Edit review', 'تعديل التقييم') : cb_t('Rate this visit', 'قيّم الزيارة') ?></a>
+                  </div>
                 <?php else: ?><span class="muted small">—</span><?php endif; ?>
               </td>
             </tr>

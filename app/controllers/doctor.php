@@ -6,18 +6,23 @@ function doctor_dashboard(): void {
     $db = pdo();
     $today = $db->prepare("SELECT a.*, pu.first_name AS pfirst, pu.last_name AS plast, pu.phone AS pphone, pu.email AS pemail
         FROM appointments a JOIN users pu ON pu.id = a.patient_id
-        WHERE a.doctor_id = ? AND a.status = 'booked' AND a.date = ? ORDER BY a.start_time");
+        WHERE a.doctor_id = ? AND a.status = 'booked' AND a.date <= ? ORDER BY a.date, a.start_time");
     $today->execute([$u['id'], date('Y-m-d')]);
     $up = $db->prepare("SELECT a.*, pu.first_name AS pfirst, pu.last_name AS plast, pu.phone AS pphone, pu.email AS pemail
         FROM appointments a JOIN users pu ON pu.id = a.patient_id
         WHERE a.doctor_id = ? AND a.status = 'booked' AND a.date > ? ORDER BY a.date, a.start_time");
     $up->execute([$u['id'], date('Y-m-d')]);
     $counts = [
-        'today' => (int)$db->query("SELECT COUNT(*) FROM appointments WHERE doctor_id = " . (int)$u['id'] . " AND status='booked' AND date = " . $db->quote(date('Y-m-d')))->fetchColumn(),
+        'today' => (int)$db->query("SELECT COUNT(*) FROM appointments WHERE doctor_id = " . (int)$u['id'] . " AND status='booked' AND date <= " . $db->quote(date('Y-m-d')))->fetchColumn(),
         'upcoming' => (int)$db->query("SELECT COUNT(*) FROM appointments WHERE doctor_id = " . (int)$u['id'] . " AND status='booked' AND date > " . $db->quote(date('Y-m-d')))->fetchColumn(),
         'slots' => (int)$db->query("SELECT COUNT(*) FROM availabilities WHERE doctor_id = " . (int)$u['id'] . " AND date >= " . $db->quote(date('Y-m-d')))->fetchColumn(),
     ];
-    render('Doctor Dashboard', view('doctor/dashboard', ['u' => $u, 'prof' => doctor_profile((int)$u['id']), 'today' => $today->fetchAll(), 'up' => $up->fetchAll(), 'counts' => $counts]));
+    $done = $db->prepare("SELECT a.*, pu.first_name AS pfirst, pu.last_name AS plast, r.rating, r.comment AS review_comment,
+            (SELECT COUNT(*) FROM visits v WHERE v.appointment_id = a.id) AS has_visit
+        FROM appointments a JOIN users pu ON pu.id = a.patient_id LEFT JOIN reviews r ON r.appointment_id = a.id
+        WHERE a.doctor_id = ? AND a.status = 'completed' ORDER BY a.date DESC, a.start_time DESC LIMIT 15");
+    $done->execute([$u['id']]);
+    render('Doctor Dashboard', view('doctor/dashboard', ['u' => $u, 'prof' => doctor_profile((int)$u['id']), 'today' => $today->fetchAll(), 'up' => $up->fetchAll(), 'counts' => $counts, 'done' => $done->fetchAll()]));
 }
 
 function complete_appointment(int $id): void {
@@ -32,7 +37,7 @@ function complete_appointment(int $id): void {
         $st->execute([$id]);
     }
     $ap = appt_full($id);
-    if ($ap) notify((int)$ap['patient_id'], 'Your visit with Dr. ' . $ap['dlast'] . ' is completed. You can rate it in My Medical File.', '/records');
+    if ($ap) notify((int)$ap['patient_id'], 'Your visit with Dr. ' . $ap['dlast'] . ' is completed. You can rate it in My Medical File.', '/appointments/' . $id . '/review');
     ok('Appointment marked as completed.');
     redirect($u['role'] === 'doctor' ? '/doctor/visit/' . $id : home_for($u));
 }
@@ -74,4 +79,41 @@ function availability_page(): void {
     $byDate = [];
     foreach ($slots as $s) $byDate[$s['date']][] = $s;
     render('My Availability', view('doctor/availability', ['byDate' => $byDate]));
+}
+
+// ---------- General patient record (reports added by doctors) ----------
+
+function doctor_patient_record(int $pid): void {
+    $u = require_role('doctor');
+    $db = pdo();
+    $st = $db->prepare("SELECT COUNT(*) FROM appointments WHERE doctor_id = ? AND patient_id = ? AND status = 'completed'");
+    $st->execute([$u['id'], $pid]);
+    if ((int)$st->fetchColumn() < 1) { not_found('You can add reports for patients after you complete a visit with them.'); return; }
+    $pst = $db->prepare("SELECT * FROM users WHERE id = ? AND role = 'patient'");
+    $pst->execute([$pid]);
+    $patient = $pst->fetch();
+    if (!$patient) { not_found('Patient not found.'); return; }
+    $apptId = (int)($_POST['appointment_id'] ?? $_GET['appt'] ?? 0);
+    if ($apptId) {
+        $q = $db->prepare("SELECT id FROM appointments WHERE id = ? AND doctor_id = ? AND patient_id = ?");
+        $q->execute([$apptId, $u['id'], $pid]);
+        if (!$q->fetchColumn()) $apptId = 0;
+    }
+    if (is_post()) {
+        verify_csrf();
+        $title = mb_substr(post_in('title'), 0, 200);
+        $body = post_in('body');
+        if ($body === '') bad('Please write the report text.');
+        elseif (mb_strlen($body) > 5000) bad('Report is too long (5000 characters max).');
+        else {
+            $db->prepare("INSERT INTO patient_reports (patient_id, doctor_id, appointment_id, title, body, created_at) VALUES (?,?,?,?,?,?)")
+                ->execute([$pid, $u['id'], $apptId ?: null, $title !== '' ? $title : null, $body, now_str()]);
+            notify($pid, 'Dr. ' . $u['last_name'] . ' added a report to your medical file.', '/records');
+            ok('Report added to the patient record.');
+            redirect('/doctor/patients/' . $pid . '/record');
+        }
+    }
+    $rp = $db->prepare("SELECT r.*, du.first_name AS dfirst, du.last_name AS dlast FROM patient_reports r JOIN users du ON du.id = r.doctor_id WHERE r.patient_id = ? ORDER BY r.id DESC");
+    $rp->execute([$pid]);
+    render('Patient record', view('doctor/patient_record', ['patient' => $patient, 'reports' => $rp->fetchAll(), 'apptId' => $apptId, 'me' => (int)$u['id']]));
 }

@@ -17,21 +17,21 @@
     <a class="btn btn-ghost" href="<?= url('/profile') ?>">My profile</a>
   </div>
 
-  <h2 style="margin-bottom:1rem">Today, <?= h(date('j M Y')) ?></h2>
+  <h2 style="margin-bottom:1rem"><?= cb_t('Visits to complete', 'زيارات بانتظار الإنهاء') ?> · <?= h(date('j M Y')) ?></h2>
   <?php if (!$today): ?>
-    <p class="muted">No visits scheduled for today.</p>
+    <p class="muted">No visits waiting to be completed.</p>
   <?php else: ?>
     <div class="appt-list">
       <?php foreach ($today as $a): ?>
         <div class="appt-item">
-          <div class="appt-when"><b><?= h($a['start_time']) ?></b><span><?= h($a['end_time']) ?></span></div>
+          <div class="appt-when"><b><?= h($a['start_time']) ?></b><span><?= $a['date'] < date('Y-m-d') ? h(fmt_date($a['date'])) : h($a['end_time']) ?></span></div>
           <div class="appt-info">
             <div class="t"><?= h($a['pfirst'] . ' ' . $a['plast']) ?></div>
             <div class="s"><?= h($a['reason'] ?? 'Visit') ?> · Ref <?= h($a['ref']) ?> · <?= h($a['pphone'] ?? 'no phone') ?> · <?= h($a['pemail']) ?></div>
           </div>
           <div class="appt-actions">
             <a class="btn btn-ghost btn-sm" href="<?= url('/doctor/visit/' . (int)$a['id']) ?>">Notes</a>
-            <form method="post" action="<?= url('/doctor/appointments/' . (int)$a['id'] . '/complete') ?>"><?= csrf_field() ?><button class="btn btn-soft btn-sm" type="submit">Mark completed</button></form>
+            <form method="post" action="<?= url('/doctor/appointments/' . (int)$a['id'] . '/complete') ?>" data-confirm="<?= h(cb_t('Mark this visit as completed? The patient will be able to rate it.', 'تأكيد إنهاء هذه الزيارة؟ سيتمكن المريض من تقييمها.')) ?>" data-confirm-label="<?= h(cb_t('Yes, completed', 'نعم، انتهت')) ?>"><?= csrf_field() ?><button class="btn btn-primary btn-sm" type="submit"><?= cb_t('Mark as completed', 'تم إنهاء الموعد') ?></button></form>
             <form method="post" action="<?= url('/appointments/' . (int)$a['id'] . '/cancel') ?>" data-confirm="Cancel the visit of <?= h($a['pfirst'] . ' ' . $a['plast']) ?> at <?= h($a['start_time']) ?>?" data-confirm-label="Yes, cancel it"><?= csrf_field() ?><button class="btn btn-danger-soft btn-sm" type="submit">Cancel</button></form>
           </div>
         </div>
@@ -62,6 +62,31 @@
           <?php endforeach; ?>
         </tbody>
       </table>
+    </div>
+  <?php endif; ?>
+
+  <h2 style="margin:2rem 0 1rem"><?= cb_t('Completed visits', 'الزيارات المنتهية') ?></h2>
+  <?php if (!$done): ?>
+    <p class="muted"><?= cb_t('No completed visits yet.', 'لا توجد زيارات منتهية بعد.') ?></p>
+  <?php else: ?>
+    <div class="appt-list">
+      <?php foreach ($done as $a): ?>
+        <div class="appt-item">
+          <div class="appt-when"><b><?= h($a['start_time']) ?></b><span><?= h(fmt_date($a['date'])) ?></span></div>
+          <div class="appt-info">
+            <div class="t"><?= h($a['pfirst'] . ' ' . $a['plast']) ?></div>
+            <div class="s"><?= h($a['reason'] ?? 'Visit') ?> · Ref <?= h($a['ref']) ?></div>
+            <div class="s" style="margin-top:.3rem">
+              <?php if ($a['rating']): ?><?= stars_html((float)$a['rating']) ?><?php if ($a['review_comment']): ?> · <?= h($a['review_comment']) ?><?php endif; ?>
+              <?php else: ?><span class="muted"><?= cb_t('Not rated yet', 'لم يقيّم المريض بعد') ?></span><?php endif; ?>
+            </div>
+          </div>
+          <div class="appt-actions">
+            <a class="btn btn-ghost btn-sm" href="<?= url('/doctor/visit/' . (int)$a['id']) ?>"><?= $a['has_visit'] ? 'Notes' : cb_t('Visit notes', 'ملاحظات الزيارة') ?></a>
+            <a class="btn btn-soft btn-sm" href="<?= url('/doctor/patients/' . (int)$a['patient_id'] . '/record?appt=' . (int)$a['id']) ?>"><?= cb_t('Add report', 'إضافة تقرير') ?></a>
+          </div>
+        </div>
+      <?php endforeach; ?>
     </div>
   <?php endif; ?>
 </section>

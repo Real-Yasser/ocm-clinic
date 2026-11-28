@@ -667,3 +667,12 @@ Reply	رد
 Add reply	إضافة رد
 Send reply	إرسال الرد
 Clinic Admin	إدارة العيادة
+Please write the report text.	يرجى كتابة نص التقرير.
+Report added to the patient record.	تمت إضافة التقرير إلى ملف المريض.
+Report is too long (5000 characters max).	التقرير طويل جداً (5000 حرف كحد أقصى).
+You can add reports for patients after you complete a visit with them.	يمكنك إضافة تقارير للمريض بعد إنهاء زيارة معه.
+Patient not found.	المريض غير موجود.
+Patient record	ملف المريض
+Notes	ملاحظات
+No visits waiting to be completed.	لا توجد زيارات بانتظار الإنهاء.
+Date of birth	تاريخ الميلاد

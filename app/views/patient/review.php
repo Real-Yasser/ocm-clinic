@@ -16,8 +16,8 @@
       </div>
     </div>
     <div class="field">
-      <label for="comment">Comment (optional)</label>
-      <textarea id="comment" name="comment" rows="4" maxlength="500" placeholder="How was your visit?"><?= h($rv['comment'] ?? '') ?></textarea>
+      <label for="comment"><?= cb_t('Your notes (optional)', 'ملاحظاتك (اختياري)') ?></label>
+      <textarea id="comment" name="comment" rows="4" maxlength="500" placeholder="<?= h(cb_t('Write your notes about the visit', 'اكتب ملاحظاتك عن الزيارة')) ?>"><?= h($rv['comment'] ?? '') ?></textarea>
     </div>
     <div class="form-actions">
       <button class="btn btn-primary" type="submit"><?= $rv ? 'Update review' : 'Submit review' ?></button>

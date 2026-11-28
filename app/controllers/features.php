@@ -67,7 +67,10 @@ function patient_records(): void {
         LEFT JOIN reviews r ON r.appointment_id = a.id
         WHERE a.patient_id = ? AND a.status='completed' AND a.id NOT IN (SELECT appointment_id FROM visits) ORDER BY a.date DESC");
     $st->execute([$u['id']]);
-    render('My Medical File', view('patient/records', ['u' => $u, 'visits' => $visits, 'pending' => $st->fetchAll()]));
+    $pending = $st->fetchAll();
+    $rp = $db->prepare("SELECT r.*, du.first_name AS dfirst, du.last_name AS dlast FROM patient_reports r JOIN users du ON du.id = r.doctor_id WHERE r.patient_id = ? ORDER BY r.id DESC");
+    $rp->execute([$u['id']]);
+    render('My Medical File', view('patient/records', ['u' => $u, 'visits' => $visits, 'pending' => $pending, 'reports' => $rp->fetchAll()]));
 }
 
 // ---------- Visit notes + prescriptions (doctor) ----------
@@ -112,6 +115,7 @@ function doctor_visit(int $id): void {
                 if ($complete) $db->prepare("UPDATE appointments SET status='completed', availability_id=NULL WHERE id=? AND status='booked'")->execute([$id]);
                 $db->commit();
             } catch (PDOException $e) { $db->rollBack(); bad('Could not save the visit record.'); redirect('/doctor/visit/' . $id); }
+            if ($a['status'] === 'booked' && post_in('complete') === '1') notify((int)$a['patient_id'], 'Your visit with Dr. ' . $u['last_name'] . ' is completed. You can rate it in My Medical File.', '/appointments/' . $id . '/review');
             notify((int)$a['patient_id'], 'Your visit record from Dr. ' . $u['last_name'] . ' is ready in My Medical File.', '/records');
             ok($a['status'] === 'booked' && post_in('complete') === '1' ? 'Visit saved and marked as completed.' : 'Visit record saved.');
             redirect('/doctor');

@@ -24,6 +24,7 @@ $rows = $rx; while (count($rows) < 3) $rows[] = ['medication' => '', 'dosage' =>
     <?php endif; ?>
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">Save visit record</button>
+      <?php if ($a['status'] === 'completed'): ?><a class="btn btn-soft" href="<?= url('/doctor/patients/' . (int)$a['patient_id'] . '/record?appt=' . (int)$a['id']) ?>"><?= cb_t('Add to patient record', 'إضافة إلى ملف المريض') ?></a><?php endif; ?>
       <a class="btn btn-ghost" href="<?= url('/doctor') ?>">Back</a>
     </div>
   </form>

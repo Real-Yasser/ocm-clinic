@@ -45,6 +45,7 @@ function ar_rules(): array {
         ['/^Your visit record from Dr\. (.+) is ready in My Medical File\.$/s', 'سجل زيارتك مع د. {1} جاهز في ملفك الطبي.'],
         ['/^Your visit with Dr\. (.+) is completed\. You can rate it in My Medical File\.$/s', 'اكتملت زيارتك مع د. {1}. يمكنك تقييمها من ملفك الطبي.'],
         ['/^New (\d)-star review from (.+)\.$/s', 'تقييم جديد ({1} نجوم) من {2}.'],
+        ['/^Dr\. (.+) added a report to your medical file\.$/s', 'أضاف د. {1} تقريراً إلى ملفك الطبي.'],
         ['/^New message from (.+)$/s', 'رسالة جديدة من {1}'],
         ['/^The clinic replied to your enquiry: (.+)$/s', 'ردّت العيادة على استفسارك: {1}'],
         ['/^The clinic replied to your enquiry\.$/s', 'ردّت العيادة على استفسارك.'],

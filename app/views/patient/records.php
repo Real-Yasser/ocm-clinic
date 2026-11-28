@@ -1,4 +1,4 @@
-<?php /** @var array $u @var array $visits @var array $pending */ ?>
+<?php /** @var array $u @var array $visits @var array $pending @var array $reports */ ?>
 <div class="page-head">
   <h1>My medical file</h1>
   <p class="lead">Your visits, doctor's notes and prescriptions in one place (demo data).</p>
@@ -10,6 +10,18 @@
     <div><span class="muted small">Gender</span><b><?= h($u['gender'] ? ucfirst($u['gender']) : '-') ?></b></div>
     <div><span class="muted small">Recorded visits</span><b><?= count($visits) ?></b></div>
   </div>
+
+  <?php if ($reports): ?>
+    <h2 style="margin:1.4rem 0 .8rem"><?= cb_t('Doctor reports', 'تقارير الأطباء') ?></h2>
+    <?php foreach ($reports as $r): ?>
+      <article class="card card-pad visit" style="margin-bottom:.8rem">
+        <h3><?= h($r['title'] ?: cb_t('Medical report', 'تقرير طبي')) ?></h3>
+        <div class="muted small"><?= h(fmt_date(substr($r['created_at'], 0, 10))) ?> · Dr. <?= h($r['dfirst'] . ' ' . $r['dlast']) ?></div>
+        <p class="visit-notes" style="white-space:pre-line"><?= h($r['body']) ?></p>
+      </article>
+    <?php endforeach; ?>
+    <h2 style="margin:1.4rem 0 .8rem"><?= cb_t('Visits', 'الزيارات') ?></h2>
+  <?php endif; ?>
 
   <?php if (!$visits && !$pending): ?>
     <div class="card empty-state" style="margin-top:1.2rem">

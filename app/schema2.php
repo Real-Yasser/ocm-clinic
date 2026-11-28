@@ -50,6 +50,16 @@ function install_schema2(PDO $db): void {
         )");
         $db->exec("CREATE INDEX IF NOT EXISTS idx_msg_recipient ON messages(recipient_id, is_read)");
         $db->exec("CREATE INDEX IF NOT EXISTS idx_msg_sender ON messages(sender_id)");
+        $db->exec("CREATE TABLE IF NOT EXISTS patient_reports (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            patient_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            doctor_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            appointment_id INTEGER NULL,
+            title TEXT,
+            body TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        )");
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_reports_patient ON patient_reports(patient_id)");
     } else {
         $db->exec("CREATE TABLE IF NOT EXISTS reviews (
             id INT AUTO_INCREMENT PRIMARY KEY,
@@ -107,6 +117,18 @@ function install_schema2(PDO $db): void {
             INDEX idx_msg_sender (sender_id),
             FOREIGN KEY (sender_id) REFERENCES users(id) ON DELETE CASCADE,
             FOREIGN KEY (recipient_id) REFERENCES users(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $db->exec("CREATE TABLE IF NOT EXISTS patient_reports (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            patient_id INT NOT NULL,
+            doctor_id INT NOT NULL,
+            appointment_id INT NULL,
+            title VARCHAR(200) NULL,
+            body TEXT NOT NULL,
+            created_at DATETIME NOT NULL,
+            INDEX idx_reports_patient (patient_id),
+            FOREIGN KEY (patient_id) REFERENCES users(id) ON DELETE CASCADE,
+            FOREIGN KEY (doctor_id) REFERENCES users(id) ON DELETE CASCADE
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
     }
 }
