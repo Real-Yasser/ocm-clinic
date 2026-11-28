@@ -11,7 +11,12 @@
       </div>
       <div class="row-gap">
         <a class="btn btn-lg" style="background:#fff;color:#0b7a70" href="<?= url('/doctors') ?>">Find a doctor</a>
-        <a class="btn btn-lg btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="<?= url('/register') ?>">Create account</a>
+        <?php $heroUser = current_user(); ?>
+        <?php if ($heroUser): ?>
+          <a class="btn btn-lg btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="<?= url(home_for($heroUser)) ?>">Dashboard</a>
+        <?php else: ?>
+          <a class="btn btn-lg btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.5)" href="<?= url('/register') ?>">Create account</a>
+        <?php endif; ?>
       </div>
     </div>
     <div class="hero-media">
@@ -117,8 +122,16 @@
   <div class="card card-pad" style="display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 140%);border:0;color:#fff">
     <div>
       <h2 style="color:#fff">Ready to book your visit?</h2>
-      <p style="margin:0;opacity:.9">Create a free account and choose your appointment time in under a minute.</p>
+      <?php if (current_user()): ?>
+        <p style="margin:0;opacity:.9">Choose your appointment time in under a minute.</p>
+      <?php else: ?>
+        <p style="margin:0;opacity:.9">Create a free account and choose your appointment time in under a minute.</p>
+      <?php endif; ?>
     </div>
-    <a class="btn btn-lg" style="background:#fff;color:#0b7a70" href="<?= url('/register') ?>">Get started</a>
+    <?php if (current_user()): ?>
+      <a class="btn btn-lg" style="background:#fff;color:#0b7a70" href="<?= url('/doctors') ?>">Book now</a>
+    <?php else: ?>
+      <a class="btn btn-lg" style="background:#fff;color:#0b7a70" href="<?= url('/register') ?>">Get started</a>
+    <?php endif; ?>
   </div>
 </section>

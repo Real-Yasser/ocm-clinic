@@ -104,7 +104,9 @@ $theme = 'light';
       <h4>Platform</h4>
       <a href="<?= url('/doctors') ?>">Find a doctor</a>
       <a href="<?= url('/topics') ?>">Health library</a>
-      <a href="<?= url('/register') ?>">Create an account</a>
+      <?php if (!$user): ?>
+        <a href="<?= url('/register') ?>">Create an account</a>
+      <?php endif; ?>
       <a href="<?= url('/contact') ?>">Make an enquiry</a>
     </div>
     <div class="footer-col">
