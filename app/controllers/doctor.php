@@ -22,7 +22,38 @@ function doctor_dashboard(): void {
         FROM appointments a JOIN users pu ON pu.id = a.patient_id LEFT JOIN reviews r ON r.appointment_id = a.id
         WHERE a.doctor_id = ? AND a.status = 'completed' ORDER BY a.date DESC, a.start_time DESC LIMIT 15");
     $done->execute([$u['id']]);
-    render('Doctor Dashboard', view('doctor/dashboard', ['u' => $u, 'prof' => doctor_profile((int)$u['id']), 'today' => $today->fetchAll(), 'up' => $up->fetchAll(), 'counts' => $counts, 'done' => $done->fetchAll()]));
+    $todayRows = $today->fetchAll(); $upRows = $up->fetchAll();
+    $nowT = date('H:i'); $next = null;
+    foreach (array_merge($todayRows, $upRows) as $a) {
+        if ($a['date'] > date('Y-m-d') || ($a['date'] === date('Y-m-d') && $a['start_time'] >= $nowT)) { $next = $a; break; }
+    }
+    $rt = $db->prepare("SELECT AVG(rating) AS a, COUNT(*) AS c FROM reviews WHERE doctor_id = ?");
+    $rt->execute([$u['id']]);
+    $rr = $rt->fetch();
+    $pc = $db->prepare("SELECT COUNT(DISTINCT patient_id) FROM appointments WHERE doctor_id = ? AND status IN ('booked','completed')");
+    $pc->execute([$u['id']]);
+    $counts['rating'] = (float)($rr['a'] ?? 0); $counts['reviews'] = (int)($rr['c'] ?? 0); $counts['patients'] = (int)$pc->fetchColumn();
+    $rv = $db->prepare("SELECT r.rating, r.comment, r.created_at, pu.first_name, pu.last_name FROM reviews r JOIN users pu ON pu.id = r.patient_id WHERE r.doctor_id = ? ORDER BY r.id DESC LIMIT 3");
+    $rv->execute([$u['id']]);
+    render('Doctor Dashboard', view('doctor/dashboard', ['u' => $u, 'prof' => doctor_profile((int)$u['id']), 'today' => $todayRows, 'up' => $upRows, 'counts' => $counts, 'done' => $done->fetchAll(), 'next' => $next, 'reviews' => $rv->fetchAll()]));
+}
+
+function doctor_patients(): void {
+    $u = require_role('doctor');
+    $db = pdo();
+    $q = get_in('q');
+    $sql = "SELECT pu.id, pu.first_name, pu.last_name, pu.phone, pu.email, COUNT(*) AS visits,
+            SUM(CASE WHEN a.status = 'completed' THEN 1 ELSE 0 END) AS done,
+            MAX(a.date) AS last_date,
+            MIN(CASE WHEN a.status = 'booked' AND a.date >= ? THEN a.date END) AS next_date
+        FROM appointments a JOIN users pu ON pu.id = a.patient_id
+        WHERE a.doctor_id = ? AND a.status IN ('booked','completed')";
+    $args = [date('Y-m-d'), $u['id']];
+    if ($q !== '') { $sql .= " AND (pu.first_name LIKE ? OR pu.last_name LIKE ? OR pu.email LIKE ?)"; $like = '%' . $q . '%'; array_push($args, $like, $like, $like); }
+    $sql .= " GROUP BY pu.id, pu.first_name, pu.last_name, pu.phone, pu.email ORDER BY MAX(a.date) DESC";
+    $st = $db->prepare($sql);
+    $st->execute($args);
+    render('Patients', view('doctor/patients', ['rows' => $st->fetchAll(), 'q' => $q]));
 }
 
 function complete_appointment(int $id): void {

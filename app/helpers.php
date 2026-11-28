@@ -45,7 +45,7 @@ function render(string $title, string $content, array $vars = []): void {
     $flashList = flashes();
     extract($vars, EXTR_SKIP);
     ob_start();
-    require __DIR__ . '/views/layout.php';
+    require __DIR__ . '/views/' . (($user['role'] ?? '') === 'doctor' ? 'layout_doctor' : 'layout') . '.php';
     $html = (string)ob_get_clean();
     echo lang() === 'ar' ? ar_translate($html) : $html;
 }

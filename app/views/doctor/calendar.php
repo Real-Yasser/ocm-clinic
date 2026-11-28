@@ -13,7 +13,7 @@
   <?php if (!$times): ?>
     <div class="card empty-state"><h3>Nothing scheduled this week</h3><p class="muted">Add availability so patients can book you.</p><a class="btn btn-primary" href="<?= url('/doctor/availability') ?>">Manage availability</a></div>
   <?php else: ?>
-  <div class="cal-wrap card">
+  <div class="cal-wrap card dw-cal-desktop">
     <table class="cal">
       <thead><tr><th class="cal-time"></th>
         <?php foreach ($days as $d): $isToday = $d === date('Y-m-d'); ?>
@@ -37,6 +37,22 @@
         <?php endforeach; ?>
       </tbody>
     </table>
+  </div>
+  <div class="dw-agenda">
+    <?php foreach ($days as $d):
+      $cells = $grid[$d] ?? []; ksort($cells); ?>
+      <div class="dw-card dw-agenda-day<?= $d === date('Y-m-d') ? ' today' : '' ?>">
+        <div class="dw-card-head"><h2><?= h(date('D', strtotime($d))) ?> <?= h(date('j M', strtotime($d))) ?></h2><?php if ($d === date('Y-m-d')): ?><span class="badge badge-primary"><?= cb_t('Today', 'اليوم') ?></span><?php endif; ?></div>
+        <?php if (!$cells): ?><p class="muted dw-empty"><?= cb_t('Nothing scheduled.', 'لا شيء مجدول.') ?></p>
+        <?php else: foreach ($cells as $t => $c): ?>
+          <?php if ($c['type'] === 'free'): ?>
+            <div class="dw-slot dw-slot-free"><b><?= h($t) ?></b><span><?= cb_t('Free', 'متاح') ?></span></div>
+          <?php else: ?>
+            <a class="dw-slot dw-slot-<?= $c['type'] === 'completed' ? 'done' : 'booked' ?>" href="<?= url('/doctor/visit/' . (int)$c['id']) ?>"><b><?= h($t) ?></b><span><?= h($c['name']) ?> <small><?= h($c['reason'] ?? cb_t('Visit', 'زيارة')) ?></small></span></a>
+          <?php endif; ?>
+        <?php endforeach; endif; ?>
+      </div>
+    <?php endforeach; ?>
   </div>
   <?php endif; ?>
 </section>

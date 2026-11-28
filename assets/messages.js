@@ -22,6 +22,7 @@
     fetch(base + '/api/unread', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d) {
       var bell = document.getElementById('bellBadge'), mb = document.getElementById('msgBadge');
       setBadge(bell, d.notifications | 0); setBadge(mb, d.messages | 0);
+      document.querySelectorAll('.js-msg-badge').forEach(function (n) { setBadge(n, d.messages | 0); });
     }).catch(function () {});
   }
   if (document.getElementById('bellBadge')) setInterval(function () { if (!document.hidden) refreshBadges(); }, 20000);

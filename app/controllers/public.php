@@ -2,6 +2,8 @@
 // Public pages: landing, search, topics, contact/enquiry, auth.
 
 function home(): void {
+    $cu = current_user();
+    if ($cu && $cu['role'] === 'doctor') redirect('/doctor');
     $db = pdo();
     $deps = $db->query("SELECT * FROM departments ORDER BY name")->fetchAll();
     $docs = $db->query("SELECT u.*, dp.title, dp.bio, dp.photo, d.name AS department FROM users u
