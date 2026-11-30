@@ -1,0 +1,12 @@
+vendor/
+node_modules/
+.env
+.env.production
+.env.qa
+database/ocm.sqlite
+storage/logs/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+.phpunit.result.cache

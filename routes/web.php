@@ -1,0 +1,64 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Ocm;
+
+Route::get('/', [Ocm\PublicController::class, 'home']);
+Route::get('/topics', [Ocm\PublicController::class, 'topics_list']);
+Route::get('/topics/{id}', [Ocm\PublicController::class, 'topic_show']);
+Route::get('/doctors', [Ocm\PublicController::class, 'doctors_search']);
+Route::get('/doctors/{id}', [Ocm\PublicController::class, 'doctor_show']);
+Route::get('/api/slots', [Ocm\PublicController::class, 'api_slots']);
+Route::post('/api/assistant', [Ocm\PublicController::class, 'api_chat']);
+Route::match(['get', 'post'], '/contact', [Ocm\PublicController::class, 'contact']);
+Route::match(['get', 'post'], '/login', [Ocm\PublicController::class, 'login_page']);
+Route::get('/logout', [Ocm\PublicController::class, 'logout_page']);
+Route::match(['get', 'post'], '/register', [Ocm\PublicController::class, 'register_page']);
+Route::get('/dashboard', [Ocm\PatientController::class, 'patient_dashboard']);
+Route::match(['get', 'post'], '/book', [Ocm\PatientController::class, 'book_page']);
+Route::get('/confirmation/{ref}', [Ocm\PatientController::class, 'confirmation_page']);
+Route::get('/confirmation/{ref}/pdf', [Ocm\FeatureController::class, 'confirmation_pdf']);
+Route::get('/verify/{ref}', [Ocm\FeatureController::class, 'verify_booking']);
+Route::get('/appointments', [Ocm\PatientController::class, 'patient_appointments']);
+Route::post('/appointments/{id}/cancel', [Ocm\PatientController::class, 'cancel_appointment']);
+Route::match(['get', 'post'], '/appointments/{id}/modify', [Ocm\PatientController::class, 'modify_page']);
+Route::match(['get', 'post'], '/profile', [Ocm\PatientController::class, 'profile_page']);
+Route::get('/my-enquiries', [Ocm\PatientController::class, 'my_enquiries']);
+Route::match(['get', 'post'], '/appointments/{id}/review', [Ocm\FeatureController::class, 'review_page']);
+Route::get('/records', [Ocm\FeatureController::class, 'patient_records']);
+Route::get('/notifications', [Ocm\FeatureController::class, 'notifications_page']);
+Route::get('/notifications/{id}/go', [Ocm\FeatureController::class, 'notification_go']);
+Route::post('/notifications/read-all', [Ocm\FeatureController::class, 'notifications_read_all']);
+Route::post('/notifications/clear', [Ocm\FeatureController::class, 'notifications_clear']);
+Route::get('/messages', [Ocm\MessageController::class, 'messages_page']);
+Route::get('/messages/{id}', [Ocm\MessageController::class, 'messages_thread_page']);
+Route::post('/messages/{id}', [Ocm\MessageController::class, 'messages_send_form']);
+Route::get('/api/messages', [Ocm\MessageController::class, 'api_inbox']);
+Route::get('/api/messages/{id}', [Ocm\MessageController::class, 'api_messages_poll']);
+Route::post('/api/messages/{id}', [Ocm\MessageController::class, 'api_messages_send']);
+Route::get('/api/unread', [Ocm\MessageController::class, 'api_unread']);
+Route::get('/lang/{lang}', [Ocm\FeatureController::class, 'set_language']);
+Route::get('/doctor', [Ocm\DoctorController::class, 'doctor_dashboard']);
+Route::post('/doctor/appointments/{id}/complete', [Ocm\DoctorController::class, 'complete_appointment']);
+Route::match(['get', 'post'], '/doctor/availability', [Ocm\DoctorController::class, 'availability_page']);
+Route::get('/doctor/calendar', [Ocm\FeatureController::class, 'doctor_calendar']);
+Route::get('/doctor/patients', [Ocm\DoctorController::class, 'doctor_patients']);
+Route::match(['get', 'post'], '/doctor/visit/{id}', [Ocm\FeatureController::class, 'doctor_visit']);
+Route::get('/doctor/patients/{id}', [Ocm\DoctorController::class, 'doctor_patient_profile']);
+Route::match(['get', 'post'], '/doctor/patients/{id}/record', [Ocm\DoctorController::class, 'doctor_patient_record']);
+Route::get('/admin', [Ocm\AdminController::class, 'admin_dashboard']);
+Route::get('/admin/users', [Ocm\AdminController::class, 'admin_users']);
+Route::match(['get', 'post'], '/admin/users/add', [Ocm\AdminController::class, 'admin_user_add']);
+Route::match(['get', 'post'], '/admin/users/{id}/edit', [Ocm\AdminController::class, 'admin_user_edit']);
+Route::post('/admin/users/{id}/delete', [Ocm\AdminController::class, 'admin_user_delete']);
+Route::get('/admin/appointments', [Ocm\AdminController::class, 'admin_appointments']);
+Route::post('/admin/appointments/delete-past', [Ocm\AdminController::class, 'admin_delete_past']);
+Route::post('/admin/appointments/{id}/delete', [Ocm\AdminController::class, 'admin_delete_appointment']);
+Route::get('/admin/enquiries', [Ocm\AdminController::class, 'admin_enquiries']);
+Route::post('/admin/enquiries/{id}/reply', [Ocm\AdminController::class, 'admin_enquiry_reply']);
+Route::post('/admin/enquiries/{id}/delete', [Ocm\AdminController::class, 'admin_enquiry_delete']);
+Route::match(['get', 'post'], '/admin/topics', [Ocm\AdminController::class, 'admin_topics']);
+Route::match(['get', 'post'], '/admin/departments', [Ocm\AdminController::class, 'admin_departments']);
+
+// Host setup runner (token-gated; used on InfinityFree where artisan is unavailable)
+Route::get('/_setup/{token}/{step?}', [\App\Http\Controllers\OcmSetupController::class, 'run']);
