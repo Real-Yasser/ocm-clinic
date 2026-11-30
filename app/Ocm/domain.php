@@ -74,7 +74,11 @@ function create_user(PDO $db, string $role, string $first, string $last, string 
         VALUES (?,?,?,?,?,?,?,?,?,?)");
     $st->execute([
         $role, $first, $last, strtolower(trim($email)), password_hash($password, PASSWORD_DEFAULT),
-        $extra['dob'] ?? null, $extra['gender'] ?? null, $extra['phone'] ?? null, $extra['address'] ?? null, now_str(),
+        ($extra['dob'] ?? '') !== '' ? $extra['dob'] : null,
+        ($extra['gender'] ?? '') !== '' ? $extra['gender'] : null,
+        ($extra['phone'] ?? '') !== '' ? $extra['phone'] : null,
+        ($extra['address'] ?? '') !== '' ? $extra['address'] : null,
+        now_str(),
     ]);
     return (int)$db->lastInsertId();
 }

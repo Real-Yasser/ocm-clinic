@@ -21,7 +21,7 @@
   <div class="msg-convos" id="msgConvos"></div>
 </section>
 <script>
-window.OCM_MSG = {base: <?= json_encode(url('/messages/')) ?>, api: <?= json_encode(url('/api/messages')) ?>, lang: <?= json_encode(lang()) ?>,
+window.OCM_MSG = {base: <?= json_encode(url('/messages') . '/') ?>, api: <?= json_encode(url('/api/messages')) ?>, lang: <?= json_encode(lang()) ?>,
   convos: <?= json_encode($convos, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>,
   t: {empty: <?= json_encode(cb_t('No conversations yet. Start one above.', 'لا توجد محادثات بعد. ابدأ واحدة من الأعلى.'), JSON_UNESCAPED_UNICODE) ?>, you: <?= json_encode(cb_t('You: ', 'أنت: '), JSON_UNESCAPED_UNICODE) ?>}};
 document.getElementById('msgNewGo') && document.getElementById('msgNewGo').addEventListener('click', function () {
