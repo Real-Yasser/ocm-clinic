@@ -54,7 +54,7 @@ function ar_rules(): array {
         ['/^Deleted (\d+) past appointment\(s\) from the system\.$/s', 'تم حذف {1} موعد سابق من النظام.'],
         ['/^User (.+) has been deleted\.$/s', 'تم حذف المستخدم {1}.'],
         ['/^Appointment updated\. Your booking reference stays the same: (.+)$/s', 'تم تحديث الموعد. يبقى رقم الحجز: {1}'],
-        ['/^Choose a day and time with Dr\. (.+?)( \((.+)\))?\.$/s', 'اختر يوماً ووقتاً مع د. {1}{3}.'],
+        ['/^Choose a day and time with Dr\. (.+?)( \((.+)\))?\.$/s', 'اختر يوماً ووقتاً مع د. {1}{2}.'],
         ['/^Visit with Dr\. (.+) on (.+)$/s', 'زيارة مع د. {1} يوم {2}'],
         ['/^(\d+) doctor\(s\) found$/s', 'تم العثور على {1} طبيب'],
         ['/^Delete ALL (\d+) past appointments from the database\? This cannot be undone\.$/s', 'حذف كل المواعيد السابقة ({1}) من قاعدة البيانات؟ لا يمكن التراجع.'],
