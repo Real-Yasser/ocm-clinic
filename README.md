@@ -27,13 +27,7 @@ php artisan migrate --seed   # demo data + large realistic dataset
 php artisan serve
 ```
 
-Demo accounts (local/seeded data only):
-
-| Role    | Email                  | Password       |
-| ------- | ---------------------- | -------------- |
-| Admin   | admin@ocm.clinic       | OCM-Adm#27Kp9x |
-| Doctor  | sara.haddad@ocm.clinic | OCM-Doc#48Rm3w |
-| Patient | omar.khalil@ocm.clinic | OCM-Pat#59Qs7y |
+Demo accounts (local/seeded data only): `admin@ocm.clinic` (admin), `sara.haddad@ocm.clinic` (doctor), `omar.khalil@ocm.clinic` (patient). Seeded passwords come from `OCM_SEED_ADMIN_PW` / `OCM_SEED_DOCTOR_PW` / `OCM_SEED_PATIENT_PW` and default to `demo1234` for local development.
 
 ## Deployment (shared hosting, no SSH)
 

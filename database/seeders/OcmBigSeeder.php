@@ -74,8 +74,8 @@ class OcmBigSeeder extends Seeder
         $this->db = pdo();
         $this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         @set_time_limit(280);
-        $this->hashDoc = password_hash(OcmBaseSeeder::DOCTOR_PW, PASSWORD_DEFAULT);
-        $this->hashPat = password_hash(OcmBaseSeeder::PATIENT_PW, PASSWORD_DEFAULT);
+        $this->hashDoc = password_hash(OcmBaseSeeder::doctorPw(), PASSWORD_DEFAULT);
+        $this->hashPat = password_hash(OcmBaseSeeder::patientPw(), PASSWORD_DEFAULT);
         $this->insUser = $this->db->prepare("INSERT INTO users (role, first_name, last_name, email, password_hash, dob, gender, phone, address, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)");
         $this->insAppt = $this->db->prepare("INSERT INTO appointments (ref, patient_id, doctor_id, availability_id, date, start_time, end_time, reason, status, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)");
         mt_srand(42195);

@@ -8,9 +8,16 @@ use PDO;
 // Base demo data: exact port of v1 seed_db() + seed_v2(). Guarded by meta markers, safe to re-run.
 class OcmBaseSeeder extends Seeder
 {
-    public const ADMIN_PW = 'OCM-Adm#27Kp9x';
-    public const DOCTOR_PW = 'OCM-Doc#48Rm3w';
-    public const PATIENT_PW = 'OCM-Pat#59Qs7y';
+    // Demo passwords come from the environment (OCM_SEED_*); the fallback is for local dev only.
+    public static function adminPw(): string { return self::pw('OCM_SEED_ADMIN_PW'); }
+    public static function doctorPw(): string { return self::pw('OCM_SEED_DOCTOR_PW'); }
+    public static function patientPw(): string { return self::pw('OCM_SEED_PATIENT_PW'); }
+
+    private static function pw(string $key): string
+    {
+        $v = getenv($key);
+        return ($v !== false && $v !== '') ? $v : 'demo1234';
+    }
 
     public function run(): void
     {
@@ -41,7 +48,7 @@ class OcmBaseSeeder extends Seeder
         foreach ($db->query("SELECT id, name FROM departments") as $r) $depId[$r['name']] = (int)$r['id'];
     
         // Admin
-        create_user($db, 'admin', 'Clinic', 'Administrator', 'admin@ocm.clinic', 'OCM-Adm#27Kp9x', ['phone' => '+970 599 000 001', 'address' => 'Gaza']);
+        create_user($db, 'admin', 'Clinic', 'Administrator', 'admin@ocm.clinic', self::adminPw(), ['phone' => '+970 599 000 001', 'address' => 'Gaza']);
     
         // Doctors
         $doctors = [
@@ -57,7 +64,7 @@ class OcmBaseSeeder extends Seeder
         $p = $db->prepare("INSERT INTO doctor_profiles (user_id, department_id, title, bio, photo) VALUES (?,?,?,?,?)");
         $docIds = [];
         foreach ($doctors as $i => $d) {
-            $id = create_user($db, 'doctor', $d[0], $d[1], $d[2], 'OCM-Doc#48Rm3w', [
+            $id = create_user($db, 'doctor', $d[0], $d[1], $d[2], self::doctorPw(), [
                 'dob' => '198' . ($i % 10) . '-0' . (($i % 9) + 1) . '-1' . ($i % 9),
                 'gender' => $i % 2 ? 'male' : 'female',
                 'phone' => '+970 599 000 1' . str_pad((string)$i, 2, '0', STR_PAD_LEFT),
@@ -80,14 +87,14 @@ class OcmBaseSeeder extends Seeder
     
         // Patients
         $patients = [
-            ['Omar', 'Khalil', 'omar.khalil@ocm.clinic', 'OCM-Pat#59Qs7y'],
-            ['Huda', 'Salem', 'huda.salem@example.com', 'OCM-Pat#59Qs7y'],
-            ['Yousef', 'Awad', 'yousef.awad@example.com', 'OCM-Pat#59Qs7y'],
-            ['Mariam', 'Qasem', 'mariam.qasem@example.com', 'OCM-Pat#59Qs7y'],
-            ['Bilal', 'Farah', 'bilal.farah@example.com', 'OCM-Pat#59Qs7y'],
-            ['Nour', 'Hajjaj', 'nour.hajjaj@example.com', 'OCM-Pat#59Qs7y'],
-            ['Salma', 'Zorob', 'salma.zorob@example.com', 'OCM-Pat#59Qs7y'],
-            ['Anas', 'Moghayer', 'anas.moghayer@example.com', 'OCM-Pat#59Qs7y'],
+            ['Omar', 'Khalil', 'omar.khalil@ocm.clinic', self::patientPw()],
+            ['Huda', 'Salem', 'huda.salem@example.com', self::patientPw()],
+            ['Yousef', 'Awad', 'yousef.awad@example.com', self::patientPw()],
+            ['Mariam', 'Qasem', 'mariam.qasem@example.com', self::patientPw()],
+            ['Bilal', 'Farah', 'bilal.farah@example.com', self::patientPw()],
+            ['Nour', 'Hajjaj', 'nour.hajjaj@example.com', self::patientPw()],
+            ['Salma', 'Zorob', 'salma.zorob@example.com', self::patientPw()],
+            ['Anas', 'Moghayer', 'anas.moghayer@example.com', self::patientPw()],
         ];
         $patIds = [];
         foreach ($patients as $i => $pt) {
