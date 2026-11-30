@@ -289,7 +289,7 @@ This doctor doesn't exist in our clinic. Try a different name or department.	ه�
 This topic is general information, not a diagnosis.	هذا الموضوع معلومات عامة وليس تشخيصاً.
 This week	هذا الأسبوع
 Time	الوقت
-Title	العنوان
+Title	اللقب
 To	إلى
 Today	اليوم
 Tomorrow	غداً
@@ -677,3 +677,6 @@ Notes	ملاحظات
 No visits waiting to be completed.	لا توجد زيارات بانتظار الإنهاء.
 Date of birth	تاريخ الميلاد
 Choose your appointment time in under a minute.	اختر وقت موعدك في أقل من دقيقة.
+Edit user	تعديل مستخدم
+New password (leave empty to keep current)	كلمة سر جديدة (اتركها فارغة للإبقاء على الحالية)
+Add	إضافة
