@@ -57,8 +57,26 @@ function valid_time(string $t): bool { return (bool)preg_match('/^([01]\d|2[0-3]
 function fmt_date(string $d): string { return date('D, j M Y', strtotime($d)); }
 function fmt_dt(string $d): string { return date('j M Y, H:i', strtotime($d)); }
 
+function ar_first_letter(string $name): string {
+    $n = preg_replace('/^(ال|أبو |ابو )/u', '', trim(ar_text_plain($name)));
+    return mb_substr($n, 0, 1);
+}
+
+// Display name, translated to Arabic when the site language is Arabic (for JSON/JS-rendered text).
+function person_name(string $first, string $last, bool $doctor = false): string {
+    if (lang() === 'ar') return ($doctor ? 'د. ' : '') . trim(ar_text_plain($first)) . ' ' . trim(ar_text_plain($last));
+    return ($doctor ? 'Dr. ' : '') . $first . ' ' . $last;
+}
+
 function initials(string $first, string $last): string {
+    if (lang() === 'ar') return ar_first_letter($first) . ar_first_letter($last);
     return mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1));
+}
+
+// "Omar K." in English, "عمر خ." in Arabic (translated first name + first letter of translated family name).
+function short_name(string $first, string $last): string {
+    if (lang() === 'ar') return trim(ar_text_plain($first)) . ' ' . ar_first_letter($last) . '.';
+    return $first . ' ' . mb_substr($last, 0, 1) . '.';
 }
 
 function send_mail(string $to, string $subject, string $body): bool {

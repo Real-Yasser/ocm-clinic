@@ -110,7 +110,7 @@ $upByDay = []; foreach ($up as $a) $upByDay[$a['date']][] = $a;
           <div class="dw-review">
             <div><?= stars_html((float)$r['rating']) ?></div>
             <?php if ($r['comment']): ?><p><?= h($r['comment']) ?></p><?php endif; ?>
-            <small class="muted"><?= h($r['first_name'] . ' ' . mb_substr($r['last_name'], 0, 1) . '.') ?></small>
+            <small class="muted"><?= h(short_name($r['first_name'], $r['last_name'])) ?></small>
           </div>
         <?php endforeach; endif; ?>
       </div>

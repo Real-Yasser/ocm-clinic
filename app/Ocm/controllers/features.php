@@ -32,7 +32,7 @@ function review_page(int $id): void {
             else {
                 $db->prepare("INSERT INTO reviews (appointment_id, patient_id, doctor_id, rating, comment, created_at) VALUES (?,?,?,?,?,?)")
                     ->execute([$id, $u['id'], $a['doctor_id'], $rating, $comment !== '' ? $comment : null, now_str()]);
-                notify((int)$a['doctor_id'], 'New ' . $rating . '-star review from ' . $u['first_name'] . ' ' . mb_substr($u['last_name'], 0, 1) . '.', '/doctors/' . (int)$a['doctor_id']);
+                notify((int)$a['doctor_id'], 'New ' . $rating . '-star review from ' . $u['first_name'] . ' ' . $u['last_name'] . '.', '/doctors/' . (int)$a['doctor_id']);
             }
             ok('Thank you! Your review was saved.');
             ocm_redirect('/records');

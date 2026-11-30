@@ -35,7 +35,7 @@
     <div class="review-list">
       <?php foreach ($reviews as $r): ?>
         <div class="card card-pad review">
-          <div class="review-head"><b><?= h($r['first_name'] . ' ' . mb_substr($r['last_name'], 0, 1) . '.') ?></b> <?= stars_html((float)$r['rating']) ?> <span class="muted small"><?= h(fmt_date(substr($r['created_at'], 0, 10))) ?></span></div>
+          <div class="review-head"><b><?= h(short_name($r['first_name'], $r['last_name'])) ?></b> <?= stars_html((float)$r['rating']) ?> <span class="muted small"><?= h(fmt_date(substr($r['created_at'], 0, 10))) ?></span></div>
           <?php if (!empty($r['comment'])): ?><p><?= h($r['comment']) ?></p><?php endif; ?>
         </div>
       <?php endforeach; ?>

@@ -77,7 +77,7 @@ function cb_slot_label(array $s): string {
 
 function cb_doctor_card(array $d): array {
     return [
-        'name' => cb_t('Dr. ', 'د. ') . $d['first_name'] . ' ' . $d['last_name'],
+        'name' => person_name($d['first_name'], $d['last_name'], true),
         'dept' => cb_dep_name($d['department'] ?? ''),
         'rating' => $d['rating_count'] > 0 ? number_format($d['avg_rating'], 1) . ' (' . $d['rating_count'] . ')' : cb_t('No reviews yet', 'لا تقييمات بعد'),
         'next' => $d['next_slot'] ? cb_t('Next: ', 'أقرب موعد: ') . cb_slot_label($d['next_slot']) : cb_t('No free times', 'لا أوقات متاحة'),
@@ -178,7 +178,10 @@ function api_chat(): void {
     foreach ($docsAll as $d) {
         $f = cb_norm($d['first_name']);
         $l = cb_norm($d['last_name']);
-        if ((mb_strlen($f) >= 3 && mb_strpos($q, $f) !== false) || (mb_strlen($l) >= 3 && mb_strpos($q, $l) !== false)) { $nameHit = (int)$d['id']; break; }
+        $fa = cb_norm(ar_text_plain($d['first_name']));
+        $la = cb_norm(ar_text_plain($d['last_name']));
+        if ((mb_strlen($f) >= 3 && mb_strpos($q, $f) !== false) || (mb_strlen($l) >= 3 && mb_strpos($q, $l) !== false)
+            || (mb_strlen($fa) >= 3 && $fa !== $f && mb_strpos($q, $fa) !== false) || (mb_strlen($la) >= 3 && $la !== $l && mb_strpos($q, $la) !== false)) { $nameHit = (int)$d['id']; break; }
     }
     if ($nameHit) {
         $st = $db->prepare("SELECT u.*, dp.title, dp.bio, dp.photo, d.name AS department FROM users u
@@ -265,7 +268,7 @@ function api_chat(): void {
         }
         $list = '<p>' . h(cb_t('Your upcoming appointments:', 'مواعيدك القادمة:')) . '</p><ul>';
         foreach ($rows as $r) {
-            $list .= '<li>' . h(cb_t('Dr. ', 'د. ') . $r['df'] . ' ' . $r['dl']) . ' — ' . h(fmt_date($r['date']) . ', ' . $r['start_time']) . ' (' . h($r['ref']) . ')</li>';
+            $list .= '<li>' . h(person_name($r['df'], $r['dl'], true)) . ' — ' . h(fmt_date($r['date']) . ', ' . $r['start_time']) . ' (' . h($r['ref']) . ')</li>';
         }
         $list .= '</ul>';
         cb_reply($list, [cb_t('Book an appointment', 'أريد حجز موعد'), cb_t('Cancel an appointment', 'إلغاء موعد')]);

@@ -22,7 +22,7 @@ function msg_key(array $other): int { return $other['role'] === 'admin' ? (msg_a
 
 function msg_name(array $o): string {
     if ($o['role'] === 'admin') return cb_t('Clinic Admin', 'إدارة العيادة');
-    return ($o['role'] === 'doctor' ? 'Dr. ' : '') . $o['first_name'] . ' ' . $o['last_name'];
+    return person_name($o['first_name'], $o['last_name'], $o['role'] === 'doctor');
 }
 
 function msg_role_label(string $role): string {
