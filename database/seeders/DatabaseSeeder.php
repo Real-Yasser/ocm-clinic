@@ -8,6 +8,6 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([OcmBaseSeeder::class]);
+        $this->call([OcmBaseSeeder::class, OcmBigSeeder::class]);
     }
 }
